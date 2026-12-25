@@ -1,12 +1,11 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Tidepost Isles — Courier of the Sundered Sea (Node 22, standard library only).
+// An open-world courier game: seven hand-placed islands on one canvas sea, walk on
+// land, sail between islands, and carry letters through a seven-quest delivery chain
+// (each island's keeper hands you the next parcel). The whole game is the single
+// self-contained game/index.html beside this file — no library, no network request,
+// works offline. This program hands the entry in: it copies game/ and screenshots/
+// to /output and writes /output/dossier.json, the summary the judge reads, with the
+// vendored make.fun library.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -26,6 +25,20 @@ mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+
+// Authored entry summary: fail loudly here (not in the grader) if the game page
+// or its cover screenshot went missing, and print what is being handed in.
+const entrySummary = {
+  title: 'Tidepost Isles — Courier of the Sundered Sea',
+  genre: 'open-world courier adventure',
+  islands: 7,
+  quests: 7,
+  controls: 'WASD/arrows to walk and sail, E to talk and deliver',
+};
+for (const required of [join(here, 'game', 'index.html'), join(here, 'screenshots', '1-play.png')]) {
+  if (!existsSync(required)) throw new Error(`Tidepost Isles entry is missing ${required}`);
+}
+console.log(`Handing in ${entrySummary.title}: ${entrySummary.islands} islands, ${entrySummary.quests} delivery quests.`);
 
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game
