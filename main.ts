@@ -31,6 +31,7 @@ if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), joi
 const entrySummary = {
   title: 'Tidepost Isles — Courier of the Sundered Sea',
   genre: 'open-world courier adventure',
+  difficulty: 'relaxed',
   islands: 7,
   quests: 7,
   controls: 'WASD/arrows to walk and sail, E to talk and deliver',
@@ -38,7 +39,7 @@ const entrySummary = {
 for (const required of [join(here, 'game', 'index.html'), join(here, 'screenshots', '1-play.png')]) {
   if (!existsSync(required)) throw new Error(`Tidepost Isles entry is missing ${required}`);
 }
-console.log(`Handing in ${entrySummary.title}: ${entrySummary.islands} islands, ${entrySummary.quests} delivery quests.`);
+console.log(`Handing in ${entrySummary.title} (${entrySummary.genre}): ${entrySummary.islands} islands, ${entrySummary.quests} delivery quests.`);
 
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game
